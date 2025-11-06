@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Constitution of India & Global Citizenship Quiz</title>
+    <style>
+        :root {
+            --primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --warning: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --error: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --accent1: linear-gradient(135deg, #FA8BFF 0%, #2BD2FF 90%, #2BFF88 100%);
+            --accent2: linear-gradient(135deg, #FDEB71 0%, #F8D800 100%);
+            --accent3: linear-gradient(135deg, #FF6B95 0%, #FFC796 100%);
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --white: #ffffff;
+            --shadow: 0 10px 25px rgba(0,0,0,0.15);
+            --shadow-lg: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .quiz-container {
+            background: var(--white);
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 800px;
+            min-height: 600px;
+            overflow: hidden;
+            position: relative;
+            border: 3px solid rgba(255,255,255,0.3);
+            animation: floatContainer 6s ease-in-out infinite;
+        }
+
+        @keyframes floatContainer {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .quiz-header {
+            background: var(--accent1);
+            color: var(--white);
+            padding: 25px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .quiz-title {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            letter-spacing: 1px;
+        }
+
+        .quiz-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .timer-container {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.25);
+            padding: 12px 20px;
+            border-radius: 30px;
+            display: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border: 2px solid rgba(255,255,255,0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .timer {
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .timer::before {
+            content: '⏱️ ';
+            font-size: 1.2rem;
+        }
+
+        .progress-container {
+            background: rgba(255,255,255,0.2);
+            height: 6px;
+            border-radius: 3px;
+            margin-top: 15px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            background: var(--white);
+            height: 100%;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .quiz-content {
+            padding: 30px;
+            min-height: 400px;
+        }
+
+        .welcome-screen {
+            text-align: center;
+        }
+
+        .welcome-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            background: var(--accent1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .welcome-title {
+            font-size: 2rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .welcome-description {
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            padding: 16px 45px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: var(--accent1);
+            color: var(--white);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--white);
+        }
+
+        .btn-next {
+            background: var(--warning);
+            color: var(--dark);
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.5);
+        }
+
+        .btn-next:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .btn-submit {
+            background: var(--accent3);
+            color: var(--white);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .question-container {
+            display: none;
+        }
+
+        .question-number {
+            background: var(--accent2);
+            color: var(--dark);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 1rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(248, 216, 0, 0.3);
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 25px;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .options-container {
+            margin-bottom: 30px;
+        }
+
+        .option {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border: 3px solid #e0e0e0;
+            border-radius: 18px;
+            padding: 18px 25px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 5px;
+            background: var(--accent1);
+            border-radius: 18px 0 0 18px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e8efff 100%);
+            transform: translateX(8px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .option:hover::before {
+            opacity: 1;
+        }
+
+        .option.selected {
+            background: var(--accent1);
+            color: var(--white);
+            border-color: transparent;
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(250, 139, 255, 0.4);
+        }
+
+        .option.selected::before {
+            opacity: 0;
+        }
+
+        .option-text {
+            font-size: 1.1rem;
+            line-height: 1.4;
+        }
+
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        .results-container {
+            text-align: center;
+            display: none;
+        }
+
+        .results-icon {
+            font-size: 6rem;
+            margin-bottom: 20px;
+            animation: celebrateIcon 1s ease-in-out;
+        }
+
+        @keyframes celebrateIcon {
+            0% { transform: scale(0) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(180deg); }
+            100% { transform: scale(1) rotate(360deg); }
+        }
+
+        .results-title {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .score-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 25px 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 25px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+
+        .score-item {
+            text-align: center;
+        }
+
+        .score-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .score-label {
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        .correct { color: #27ae60; }
+        .incorrect { color: #e74c3c; }
+        .total { color: #3498db; }
+        .percentage { color: #9b59b6; }
+
+        .review-section {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .review-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .review-question {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #3498db;
+        }
+
+        .review-question.correct {
+            border-left-color: #27ae60;
+        }
+
+        .review-question.incorrect {
+            border-left-color: #e74c3c;
+        }
+
+        .review-question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .review-answers {
+            margin-top: 10px;
+        }
+
+        .review-answer {
+            padding: 8px 12px;
+            margin: 5px 0;
+            border-radius: 8px;
+        }
+
+        .review-correct {
+            background: #d5edda;
+            color: #155724;
+        }
+
+        .review-wrong {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .review-user {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .quiz-container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .quiz-content {
+                padding: 20px;
+            }
+            
+            .quiz-title {
+                font-size: 1.5rem;
+            }
+            
+            .question-text {
+                font-size: 1.1rem;
+            }
+            
+            .option-text {
+                font-size: 1rem;
+            }
+            
+            .timer-container {
+                position: static;
+                margin-top: 15px;
+                text-align: center;
+            }
+            
+            .navigation-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                padding: 12px 30px;
+            }
+            
+            .score-card {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <div class="quiz-header">
+            <div class="quiz-title">🏛️ Constitution of India Quiz</div>
+            <div class="quiz-subtitle">Unit II - Structure of Government & Global Citizenship</div>
+            
+            <div class="timer-container" id="timerContainer">
+                <div class="timer" id="timer">15:00</div>
+            </div>
+            
+            <div class="progress-container" id="progressContainer" style="display: none;">
+                <div class="progress-bar" id="progressBar"></div>
+                <div class="progress-text" id="progressText">Question 1 of 100</div>
+            </div>
+        </div>
+
+        <div class="quiz-content">
+            <!-- Welcome Screen -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-icon">🎯</div>
+                <h1 class="welcome-title">Welcome to the Constitution Quiz!</h1>
+                <p class="welcome-description">
+                    Test your knowledge on Constitution of India and Global Citizenship.<br>
+                    You have 20 minutes to complete 40 random questions. Good luck! 🍀
+                </p>
+                
+                <div class="form-group">
+                    <label class="form-label" for="userName">Enter Your Name:</label>
+                    <input type="text" id="userName" class="form-input" placeholder="Your full name..." required>
+                </div>
+                
+                <button class="btn btn-primary pulse" onclick="startQuiz()">
+                    🚀 Start Quiz
+                </button>
+            </div>
+
+            <!-- Question Container -->
+            <div class="question-container" id="questionContainer">
+                <div class="question-number" id="questionNumber">Question 1 of 100</div>
+                <div class="question-text" id="questionText"></div>
+                
+                <div class="options-container" id="optionsContainer">
+                    <!-- Options will be populated by JavaScript -->
+                </div>
+                
+                <div class="navigation-buttons">
+                    <button class="btn btn-next" id="nextBtn" onclick="nextQuestion()">
+                        Next Question →
+                    </button>
+                    <button class="btn btn-submit hidden" id="submitBtn" onclick="submitQuiz()">
+                        🎯 Submit Quiz
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Container -->
+            <div class="results-container" id="resultsContainer">
+                <div class="results-icon" id="resultsIcon">🎉</div>
+                <div class="results-title" id="resultsTitle">Quiz Complete!</div>
+                <div class="score-card">
+                    <div class="score-item">
+                        <div class="score-number correct" id="correctScore">0</div>
+                        <div class="score-label">Correct</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-number incorrect" id="incorrectScore">0</div>
+                        <div class="score-label">Incorrect</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-number total" id="totalScore">100</div>
+                        <div class="score-label">Total</div>
+                    </div>
+                    <div class="score-item">
+                        <div class="score-number percentage" id="percentageScore">0%</div>
+                        <div class="score-label">Percentage</div>
+                    </div>
+                </div>
+                
+                <button class="btn btn-success" onclick="showReview()">
+                    📋 Review Answers
+                </button>
+                
+                <button class="btn btn-primary" onclick="restartQuiz()" style="margin-left: 15px;">
+                    🔄 Take Again
+                </button>
+            </div>
+
+            <!-- Review Section -->
+            <div class="review-section" id="reviewSection">
+                <h2 class="review-title">📝 Answer Review</h2>
+                <div id="reviewContainer">
+                    <!-- Review items will be populated by JavaScript -->
+                </div>
+                
+                <button class="btn btn-primary" onclick="backToResults()">
+                    ← Back to Results
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Quiz Data
+        const questions = [
+            {
+                question: "The power to form new states or change the boundaries of existing states rests with",
+                options: ["the Parliament", "the President", "the Election Commission", "none of these"],
+                correct: 0
+            },
+            {
+                question: "The states were reorganized on linguistic basis in",
+                options: ["1956", "1966", "1951", "1947"],
+                correct: 0
+            },
+            {
+                question: "Which state enjoys the distinction of be the first linguistic state of India?",
+                options: ["Andhra Pradesh", "West Bengal", "Tamil Nadu", "Punjab"],
+                correct: 0
+            },
+            {
+                question: "The structure of administration in various union territories",
+                options: ["is determined by the Parliament", "has been prescribed in the Constitution", "is determined by the Union Home Minister", "is determined by the President"],
+                correct: 0
+            },
+            {
+                question: "The administrators of Union Territories are designated as",
+                options: ["Lieutenant Governor", "Chief Commissioners", "Administrators", "all these"],
+                correct: 3
+            },
+            {
+                question: "What is the maximum percentage of jobs that can be reserved by a state for backward class people in the government jobs?",
+                options: ["50%", "75%", "22.50%", "27%"],
+                correct: 0
+            },
+            {
+                question: "The President can dismiss a member of the Council of Ministers",
+                options: ["on the recommendation of the Prime Minister", "at his discretion", "with the consent of the Speaker", "none of these"],
+                correct: 0
+            },
+            {
+                question: "The President of India is bound to follow the advice given by the",
+                options: ["Union Council of Ministers", "Prime Minister of India", "Chief Justice of India", "Attorney General of India"],
+                correct: 0
+            },
+            {
+                question: "The ministers hold office during the pleasure of the President which in fact means during the pleasure of",
+                options: ["the Prime Minister", "the parliament", "the Lok Sabha", "None of these"],
+                correct: 0
+            },
+            {
+                question: "A member of a Parliament or a state legislature can be elected as President but",
+                options: ["he has to resign his seat before contesting the election", "he has to relinquish his seat as soon as he is elected", "he has to relinquish his seat within six months of his election", "a member of Parliament can contest but a member of state legislature cannot contest"],
+                correct: 1
+            },
+            {
+                question: "The Presidential address is prepared by",
+                options: ["the Prime Minister and his Cabinet", "the Special Secretary of the President", "the Minister for Parliamentary Affairs", "a Cabinet Minister of the President's choice"],
+                correct: 0
+            },
+            {
+                question: "To which of the following bills must the President accord his sanction without sending it back for reconsideration?",
+                options: ["Money Bills", "Ordinary Bills", "bills seeking amendment to the Constitution", "bills passed by both the houses of Parliament"],
+                correct: 0
+            },
+            {
+                question: "After a bill is passed by the Parliament it is sent to the President for his assent, who can return it for reconsideration to the Lok Sabha. But if the bill is re-passed by the Parliament and sent to the President for his assent he",
+                options: ["has to sign it", "can send the bill to the Parliament for reconsideration for the second time", "can submit the same to the people for referendum", "can get it nullified through the Supreme Court"],
+                correct: 0
+            },
+            {
+                question: "The defeat of government in Rajya Sabha leads to",
+                options: ["None of these", "its dismissal by the President", "resignation of the Prime Minister", "advice by the President to the Prime Minister to relinquish office"],
+                correct: 0
+            },
+            {
+                question: "The minimum age at which a person can be appointed Prime Minister of India is",
+                options: ["25 years", "21 years", "30 years", "35 years"],
+                correct: 0
+            },
+            {
+                question: "In the event of the resignation or death of the Prime Minister",
+                options: ["the Council of Ministers stands automatically dissolved", "the senior most member of the Council of Ministers automatically becomes the Prime Minister", "The Lok Sabha stands automatically dissolved and fresh elections must be held within six months", "the President can take any of the above actions wrong"],
+                correct: 0
+            },
+            {
+                question: "Who can dissolve the Lok Sabha before the expiry of its normal term of five years?",
+                options: ["the President on the recommendation of the Prime Minister", "the Prime Minister", "the President", "the President on the recommendation of the Speaker"],
+                correct: 0
+            },
+            {
+                question: "The President can call a joint session of the two houses of Parliament",
+                options: ["under all these conditions", "if a bill passed by one house is rejected by the other", "if the amendment proposed to the bill by one house is not acceptable to the other house", "if the house does not take any action for six months on a bill remitted by other house"],
+                correct: 0
+            },
+            {
+                question: "Who presides over the joint sessions of the Parliament?",
+                options: ["the Speaker", "the Vice-President", "the President", "the Speaker and Vice-President by rotation"],
+                correct: 0
+            },
+            {
+                question: "The Speaker of the Lok Sabha makes use of his casting vote only",
+                options: ["in case of a tie, viz., when the votes are equally divided", "to save the existing government", "in case of constitutional amendments", "in case of emergency"],
+                correct: 0
+            },
+            {
+                question: "Lok Sabha passes vote on account to",
+                options: ["meet the expenditure during the period between the introduction of Budget and its passage", "to meet expenditure on secret services", "to enable the government to spend on unexpected demands", "assert its supremacy over finances"],
+                correct: 0
+            },
+            {
+                question: "The maximum gap between the two sessions of Parliament",
+                options: ["six months", "three months", "four months", "nine months"],
+                correct: 0
+            },
+            {
+                question: "Who convenes the joint sessions of the Lok Sabha and Rajya Sabha?",
+                options: ["the President", "the Speaker", "the Chairman of the Rajya Sabha", "the Minister for Parliamentary Affairs"],
+                correct: 0
+            },
+            {
+                question: "A Money Bill passed by the Lok Sabha can be delayed by the Rajya Sabha for a maximum period of",
+                options: ["14 days", "one month", "two months", "three months"],
+                correct: 0
+            },
+            {
+                question: "What happens if a Money Bill passed by the Lok Sabha is partially amended by the Rajya Sabha?",
+                options: ["the Lok Sabha can proceed with the Bill without the amendments proposed by the Rajya Sabha", "a joint sitting of the two houses is called to resolve the differences", "the bill lapses", "The Lok Sabha has to send back the bill for the reconsideration of the Rajya Sabha"],
+                correct: 0
+            },
+            {
+                question: "A Money Bill can originate",
+                options: ["only in the Lok Sabha", "in either house of Parliament", "only in the Rajya Sabha", "only in a joint sitting of the two houses"],
+                correct: 0
+            },
+            {
+                question: "Which one of the following sets of Bills is presented to the Parliament along with the Budget?",
+                options: ["Finance Bill and Appropriation Bill", "Contingency Bill and Appropriation Bill", "Finance Bill and Contingency Bill", "Direct Taxes and Indirect Taxes Bill"],
+                correct: 0
+            },
+            {
+                question: "The Council of Ministers has to tender its resignation if a vote of no-confidence is passed against it",
+                options: ["by the Lok Sabha", "by the Rajya Sabha", "by the two houses at a joint sitting", "by the two houses of Parliament by two thirds majority"],
+                correct: 0
+            },
+            {
+                question: "Who decides whether a bill is a Money Bill or not?",
+                options: ["Speaker of Lok Sabha", "Prime Minister", "President", "select Parliamentary Committee"],
+                correct: 0
+            },
+            {
+                question: "The Parliament of India cannot be considered a sovereign body because",
+                options: ["laws passed by the Parliament can be declared unconstitutional by the Supreme Court", "its authority is confined to jurisdiction earmarked by the Constitution", "of the presence of certain Fundamental Rights of citizens in the constitution", "of all these factors"],
+                correct: 3
+            },
+            {
+                question: "In case of differences between the two houses of Parliament over a bill, a joint session of the two houses is held where decision is taken by majority vote. In case there is a tie (votes in favour and against a bill are equal) how is the same resolved?",
+                options: ["the Speaker can make use of his casting vote", "the bill is again submitted to vote of the two houses at a joint sitting after a gap of four weeks", "the Chairman of the Rajya Sabha can make use of his casting vote", "The bill is shelved for the session and taken up for consideration at the next session afresh"],
+                correct: 0
+            },
+            {
+                question: "The Prime Minister is the link between",
+                options: ["the President of India and Union Council of Ministers", "the President of India and both the Houses of Parliament", "the Legislature and the Executive", "All these"],
+                correct: 3
+            },
+            {
+                question: "The size of the Council of Ministers at the centre decided by the strength of the",
+                options: ["Lok Sabha", "parliament", "Rajya Sabha", "No such restriction"],
+                correct: 0
+            },
+            {
+                question: "The size of the Ministry in a state is decided by the",
+                options: ["Members of the Legislative Assembly", "Chief Minister", "Governor", "None of these"],
+                correct: 0
+            },
+            {
+                question: "The seat of a member of the house declared vacant if he or she is",
+                options: ["absent to the session continuously for sixty days without prior notice and permission", "if indulges in anti-party activity", "if accused of an offence for which the life or death punishment may be awarded", "None of these"],
+                correct: 0
+            },
+            {
+                question: "Which of the following is not explicitly stated in the Constitution of India but followed as a convention?",
+                options: ["The Prime Minister has to resign if he loses majority in the Lower House", "The Finance Minister is to be a member of the Lower House", "All the parts of India are to be represented in the Council of Ministers", "The Speaker of the Lok Sabha officiate as President of India in the absence of both the President and Vice – Presidents of India"],
+                correct: 0
+            },
+            {
+                question: "If the Prime Minister of India belonged to the Uppers House of Parliament",
+                options: ["he will not be able to vote in his favour in the event of no confidence motion", "he will not be able to speak on the budget in the Lower House", "he can make statements only in the Upper House", "he has to become a member of the Lower House within six months after being sworn in as the Prime Minister"],
+                correct: 0
+            },
+            {
+                question: "What is the duration of Zero Hour in the Lok Sabha",
+                options: ["One hour", "30 minutes", "15 minutes", "none of these"],
+                correct: 0
+            },
+            {
+                question: "According to the Preamble, our Constitution envisages",
+                options: ["All these", "Economic justice", "Social justice", "Political Justice"],
+                correct: 0
+            },
+            {
+                question: "The Union Budget is presented to the Parliament normally on",
+                options: ["the last day of February", "the last day of March", "15th March", "1st April"],
+                correct: 0
+            },
+            {
+                question: "The maximum permissible interval between two sessions of Parliament as prescribed in our Constitution is",
+                options: ["06 months", "03 months", "One year", "09 months"],
+                correct: 0
+            },
+            {
+                question: "The Constitution of India does not mention the post of",
+                options: ["Deputy Prime Minister of India", "Deputy Speaker of Lok Sabha", "Deputy Chairperson of Rajya Sabha", "All these"],
+                correct: 0
+            },
+            {
+                question: "India is a Republic, because",
+                options: ["the head of the State is elected for a fixed tenure", "it is a member of commonwealth", "it has an elected parliament", "it has a written Constitution"],
+                correct: 0
+            },
+            {
+                question: "Indian Constitution provides for a",
+                options: ["Bicameral system", "Presidential System", "Unicameral system", "Unitary System"],
+                correct: 0
+            },
+            {
+                question: "An interpretation of the Indian Constitution is based on the spirit of the",
+                options: ["Preamble", "Directive Principles of State Policies", "Fundamental Rights", "Fundamental Duties"],
+                correct: 0
+            },
+            {
+                question: "The size of the Council of Ministers is decided by",
+                options: ["Strength of Lok Sabha", "Parliament", "Election Commission", "President of India"],
+                correct: 0
+            },
+            {
+                question: "The words 'socialist secular' and 'and integrity' were added to the Preamble of Indian Constitution by the ______ Amendment",
+                options: ["42nd", "44th", "25th", "none of these"],
+                correct: 0
+            },
+            {
+                question: "Indian Constitution has emphasized on securing social, economic and political justice to the citizens of the country. These objectives aim at establishing India as a",
+                options: ["Welfare State", "Secular State", "Sovereign State", "Developed State"],
+                correct: 0
+            },
+            {
+                question: "Who describes the Prime Minister of India as 'Primus Inter Pares' (first among equals)?",
+                options: ["Lord Morley", "Sir William Vernon", "Harold Laski", "K. M. Munshi"],
+                correct: 0
+            },
+            {
+                question: "The President will decide the question as to disqualification of the Members of Parliament in consultation with the",
+                options: ["Election Commission", "Prime Minister", "Speaker", "Chief Justice of Inida"],
+                correct: 0
+            },
+            {
+                question: "Which article provides that there shall be the Prime Minister of India?",
+                options: ["Art. 74", "Art. 52", "Art. 124", "Art. 153"],
+                correct: 0
+            },
+            {
+                question: "Who announces the Government policies on the floor of the House?",
+                options: ["Prime Minister", "Speaker of the Lok Sabha", "President", "Finance Minister"],
+                correct: 0
+            },
+            {
+                question: "Who presides over the meetings of the Union Council of Ministers?",
+                options: ["Prime Minister", "President", "Speaker of Lok Sabha", "Vice President"],
+                correct: 0
+            },
+            {
+                question: "Council of Ministers shall hold the office during the pleasure of",
+                options: ["President", "Members of the House", "Speaker", "Prime Minister"],
+                correct: 0
+            },
+            {
+                question: "Budget in India Constitution is classified into",
+                options: ["Two types", "Three types", "Four types", "No such classification"],
+                correct: 0
+            },
+            {
+                question: "Who among the following is referred as one of the officers of the parliament",
+                options: ["Deputy Speaker", "Prime Minister", "Council of Minister", "None of these"],
+                correct: 0
+            },
+            {
+                question: "Joint session is called in case of dead lock between the two Houses of the Parliament with regard to",
+                options: ["Both Ordinary and Financial Bill", "Money Bill", "Financial Bill", "Ordinary Bill"],
+                correct: 3
+            },
+            {
+                question: "According to the 91st Constitutional Amendment of 2003, the total strength of the Council of Ministers should not exceed ------------ of the total strength of the Lok Sabha.",
+                options: ["15%", "10%", "25%", "22.50%"],
+                correct: 0
+            },
+            {
+                question: "The President of India can nominate to the Rajya Sabha",
+                options: ["12 members", "20 members", "08 members", "None"],
+                correct: 0
+            },
+            {
+                question: "The number of Ministers in the Central Government is fixed by the",
+                options: ["Prime Minister", "President", "Parliament", "Speaker"],
+                correct: 0
+            },
+            {
+                question: "The salaries and allowances of the members of the Council of Ministers",
+                options: ["are determined by the Parliament from time to time", "have been stipulated in the Constitution", "are determined by the President in consultation with the Prime Minister", "are fixed by the President in consultation with the Speaker"],
+                correct: 0
+            },
+            {
+                question: "The power to control the expenditure of the Government of India rests exclusively with",
+                options: ["the Comptroller and Auditor General", "the Parliament", "the President", "the Union Finance Minister"],
+                correct: 1
+            },
+            {
+                question: "Who will appoint the Chief Minister of a State?",
+                options: ["Governor of that State", "Prime Minister of India", "President of India", "Chief Justice of High Court of that State"],
+                correct: 0
+            },
+            {
+                question: "The Chief Minister, who is the head of the government in a state, is",
+                options: ["appointed by the governor of that state", "elected by the state legislature", "appointed by the President", "appointed by the governor on the advice of Chief Justice of the High Court"],
+                correct: 0
+            },
+            {
+                question: "Who of the following is regarded the head of the state council of ministers?",
+                options: ["the Chief Minister", "the Governor", "the Speaker", "none of these"],
+                correct: 0
+            },
+            {
+                question: "A member of the council of ministers can hold office without being a member of the state legislature for a maximum period of",
+                options: ["six months", "three months", "one year", "two years"],
+                correct: 0
+            },
+            {
+                question: "Who among the following enjoys the distinction of being the first woman Dalit Chief Minister of a state?",
+                options: ["Mayawati", "Nandani Satpati", "PadmajaNaidu", "Sarojani Naidu"],
+                correct: 0
+            },
+            {
+                question: "Some of the Indian states have bi-cameral legislatures. The names of the two houses of state legislature are",
+                options: ["Legislative Assembly and Legislative Council", "Sabha and Samiti", "Lok Sabha and Legislative Council", "the Legislative Assembly and Senate"],
+                correct: 0
+            },
+            {
+                question: "The members of the legislative assembly are",
+                options: ["elected by the people", "elected by the local bodies", "nominated by the Governor", "returned through all three methods"],
+                correct: 0
+            },
+            {
+                question: "The chairman of the legislative council is",
+                options: ["elected by the members of legislative council", "appointed by the governor", "an ex-officio presiding officer", "appointed by the speaker of legislative assembly"],
+                correct: 0
+            },
+            {
+                question: "The states enjoy exclusive jurisdiction on subjects in the",
+                options: ["state list", "concurrent list", "both (a) and (b)", "none of the above"],
+                correct: 0
+            },
+            {
+                question: "The central government can assign any function to the state with the consent of",
+                options: ["the Parliament", "the President", "the Chief Justice of India", "the state government"],
+                correct: 3
+            },
+            {
+                question: "Which type of global citizen emphasizes international law and human rights?",
+                options: ["Legal", "Economic", "Social", "Local"],
+                correct: 0
+            },
+            {
+                question: "A digital global citizen mainly uses",
+                options: ["social networks to promote and deliberate on global issues", "national databases", "Paper work and documented data bases in office files", "Government Portals and Official documents"],
+                correct: 0
+            },
+            {
+                question: "Which type of global citizenship deals with cross-cultural understanding?",
+                options: ["Cultural", "Political", "Environmental", "Economic"],
+                correct: 0
+            },
+            {
+                question: "Which one of the following best defines the globalization?",
+                options: ["Enhanced global integration", "Cultural divergence", "Regional isolation", "Closed economies"],
+                correct: 0
+            },
+            {
+                question: "Globalization leads to",
+                options: ["Mutual global interdependence", "Increased domination", "Cultural stagnation", "Increased economic tariffs and trade barriers"],
+                correct: 0
+            },
+            {
+                question: "Interconnectedness promotes",
+                options: ["Shared solutions to global problems", "Increased dependence and colonial socio-economic structure between nations", "Regional wars and isolation", "Cultural conflicts"],
+                correct: 0
+            },
+            {
+                question: "Which one of the following trait essential to be a global citizen?",
+                options: ["Tolerance", "Ethnocentrism", "Isolationism", "All of these"],
+                correct: 0
+            },
+            {
+                question: "A Global Citizen is expected to",
+                options: ["Act locally; think globally", "Ignore global events", "Prioritize personal objectives and personal gains", "All of these"],
+                correct: 0
+            },
+            {
+                question: "Who is called as the 'Father of Panchayat Raj System' in India?",
+                options: ["Balwant Rai Mehta", "L M Singhvi", "G V K Rao", "Ahsok Mehta"],
+                correct: 0
+            },
+            {
+                question: "Which is the primary and permanent body of Panchayat Raj system?",
+                options: ["Gram Sabha", "Standing Committee", "Khap Panchayat", "None of these"],
+                correct: 0
+            },
+            {
+                question: "Panchayat Raj is a",
+                options: ["Three tier system", "Single layer system", "Four tier system", "Two tier system"],
+                correct: 0
+            },
+            {
+                question: "Global Citizenship primarily emphasizes",
+                options: ["Global interconnectedness", "National Pride", "Religious and social priorities of a person", "Family connectivity and local governance"],
+                correct: 0
+            },
+            {
+                question: "Which one of the following is not a type of global citizenship?",
+                options: ["Exclusive global citizenship", "Corporate global citizenship", "Ethical global citizenship", "Active global citizenship"],
+                correct: 0
+            },
+            {
+                question: "A person who actively participate in global cause can be called as",
+                options: ["Active global citizen", "Digital global citizen", "Nominal global citizen", "Passive global citizen"],
+                correct: 0
+            },
+            {
+                question: "A global citizen must",
+                options: ["Respect others' rights", "Ignore global crisis", "Promote discrimination", "Act against social justice"],
+                correct: 0
+            },
+            {
+                question: "Which one of the following is not the responsibility of global citizens?",
+                options: ["Ignoring refugee crisis and issues", "Respect for the diversity and social harmony", "Environmental stewardship", "Engaging in global challenges"],
+                correct: 0
+            },
+            {
+                question: "Ethics in global citizenship refers to",
+                options: ["Moral principles guiding global conduct", "legal rules", "personal profits", "Religious teachings"],
+                correct: 0
+            },
+            {
+                question: "The 3Rs of sustainability include",
+                options: ["Reduce, Reuse, Recycle", "Reduce, Rebuild, Replant", "Reduce, Reuse, Reform", "Reduce, Recycle, Reward"],
+                correct: 0
+            },
+            {
+                question: "Supporting international aid efforts reflects",
+                options: ["Global solidarity", "Nationalism", "Economic Expansion", "Mercantilism"],
+                correct: 0
+            },
+            {
+                question: "Sharing knowledge across culture is an example of",
+                options: ["Global Cooperation", "National responsibility", "Cultural dominance", "Colonialism"],
+                correct: 0
+            },
+            {
+                question: "Choosing eco-friendly transportation supports",
+                options: ["Sustainability", "Cultural heritage", "Political reforms", "Global inequality"],
+                correct: 0
+            }
+        ];
+
+        // Quiz State
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let userName = '';
+        let startTime = 0;
+        let timerInterval = null;
+        let timeLimit = 20 * 60; // 20 minutes in seconds
+        let totalQuestions = 40; // Random 40 questions from 100
+        let shuffledQuestions = [];
+
+        // Shuffle array function
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // Start Quiz Function
+        function startQuiz() {
+            const nameInput = document.getElementById('userName');
+            userName = nameInput.value.trim();
+            
+            if (!userName) {
+                alert('Please enter your name to continue!');
+                nameInput.focus();
+                return;
+            }
+
+            // Select random 40 questions from 100, then shuffle
+            const randomQuestions = shuffleArray(questions).slice(0, totalQuestions);
+            
+            // Shuffle questions and their options
+            shuffledQuestions = randomQuestions.map(q => {
+                // Store original correct answer text
+                const correctAnswerText = q.options[q.correct];
+                
+                // Shuffle options
+                const shuffledOptions = shuffleArray([...q.options]);
+                
+                // Find new index of correct answer after shuffle
+                const newCorrectIndex = shuffledOptions.indexOf(correctAnswerText);
+                
+                return {
+                    question: q.question,
+                    options: shuffledOptions,
+                    correct: newCorrectIndex
+                };
+            });
+            
+            // Shuffle the questions themselves
+            shuffledQuestions = shuffleArray(shuffledQuestions);
+
+            // Shuffle questions and their options
+            shuffledQuestions = randomQuestions.map(q => {
+                // Store original correct answer text
+                const correctAnswerText = q.options[q.correct];
+                
+                // Shuffle options
+                const shuffledOptions = shuffleArray([...q.options]);
+                
+                // Find new index of correct answer after shuffle
+                const newCorrectIndex = shuffledOptions.indexOf(correctAnswerText);
+                
+                return {
+                    question: q.question,
+                    options: shuffledOptions,
+                    correct: newCorrectIndex
+                };
+            });
+            
+            // Shuffle the questions themselves
+            shuffledQuestions = shuffleArray(shuffledQuestions);
+
+            // Initialize quiz
+            currentQuestion = 0;
+            userAnswers = new Array(shuffledQuestions.length).fill(-1);
+            startTime = Date.now();
+
+            // Show quiz interface
+            document.getElementById('welcomeScreen').style.display = 'none';
+            document.getElementById('questionContainer').style.display = 'block';
+            document.getElementById('timerContainer').style.display = 'block';
+            document.getElementById('progressContainer').style.display = 'block';
+
+            // Start timer
+            startTimer();
+            loadQuestion();
+        }
+
+        // Timer function
+        function startTimer() {
+            let timeLeft = timeLimit;
+            
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                
+                document.getElementById('timer').textContent = 
+                    `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    submitQuiz();
+                }
+            }, 1000);
+        }
+
+        // Load current question
+        function loadQuestion() {
+            const question = shuffledQuestions[currentQuestion];
+            
+            document.getElementById('questionNumber').textContent = 
+                `Question ${currentQuestion + 1} of ${shuffledQuestions.length}`;
+            document.getElementById('questionText').textContent = question.question;
+            
+            // Update progress
+            const progress = ((currentQuestion + 1) / shuffledQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('progressText').textContent = 
+                `Question ${currentQuestion + 1} of ${shuffledQuestions.length}`;
+            
+            // Load options
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.innerHTML = `
+                    <div class="option-text">${String.fromCharCode(65 + index)}. ${option}</div>
+                `;
+                
+                if (userAnswers[currentQuestion] === index) {
+                    optionDiv.classList.add('selected');
+                }
+                
+                optionDiv.addEventListener('click', () => selectOption(index));
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            // Show/hide navigation buttons
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            if (currentQuestion === shuffledQuestions.length - 1) {
+                nextBtn.classList.add('hidden');
+                submitBtn.classList.remove('hidden');
+            } else {
+                nextBtn.classList.remove('hidden');
+                submitBtn.classList.add('hidden');
+            }
+            
+            // Add fade-in animation
+            document.getElementById('questionContainer').classList.add('fade-in');
+            setTimeout(() => {
+                document.getElementById('questionContainer').classList.remove('fade-in');
+            }, 500);
+        }
+
+        // Select option
+        function selectOption(index) {
+            userAnswers[currentQuestion] = index;
+            
+            // Update visual selection
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, i) => {
+                option.classList.toggle('selected', i === index);
+            });
+        }
+
+        // Next question
+        function nextQuestion() {
+            if (userAnswers[currentQuestion] === -1) {
+                if (!confirm('You haven\'t selected an answer. Are you sure you want to continue?')) {
+                    return;
+                }
+            }
+            
+            currentQuestion++;
+            loadQuestion();
+        }
+
+        // Submit quiz
+        function submitQuiz() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            
+            // Calculate results
+            let correctCount = 0;
+            let incorrectCount = 0;
+            
+            shuffledQuestions.forEach((question, index) => {
+                if (userAnswers[index] === question.correct) {
+                    correctCount++;
+                } else {
+                    incorrectCount++;
+                }
+            });
+            
+            const percentage = Math.round((correctCount / shuffledQuestions.length) * 100);
+            
+            // Display results
+            document.getElementById('questionContainer').style.display = 'none';
+            document.getElementById('resultsContainer').style.display = 'block';
+            document.getElementById('progressContainer').style.display = 'none';
+            document.getElementById('timerContainer').style.display = 'none';
+            
+            document.getElementById('correctScore').textContent = correctCount;
+            document.getElementById('incorrectScore').textContent = incorrectCount;
+            document.getElementById('totalScore').textContent = shuffledQuestions.length;
+            document.getElementById('percentageScore').textContent = percentage + '%';
+            
+            // Update results title based on performance
+            const resultsTitle = document.getElementById('resultsTitle');
+            const resultsIcon = document.getElementById('resultsIcon');
+            
+            if (percentage >= 90) {
+                resultsTitle.textContent = 'Excellent Work, ' + userName + '! 🌟';
+                resultsIcon.textContent = '🏆';
+            } else if (percentage >= 70) {
+                resultsTitle.textContent = 'Good Job, ' + userName + '! 👏';
+                resultsIcon.textContent = '🎉';
+            } else if (percentage >= 50) {
+                resultsTitle.textContent = 'Nice Try, ' + userName + '! 📚';
+                resultsIcon.textContent = '👍';
+            } else {
+                resultsTitle.textContent = 'Keep Learning, ' + userName + '! 💪';
+                resultsIcon.textContent = '📖';
+            }
+        }
+
+        // Show review
+        function showReview() {
+            document.getElementById('resultsContainer').style.display = 'none';
+            document.getElementById('reviewSection').style.display = 'block';
+            
+            const reviewContainer = document.getElementById('reviewContainer');
+            reviewContainer.innerHTML = '';
+            
+            shuffledQuestions.forEach((question, index) => {
+                const isCorrect = userAnswers[index] === question.correct;
+                const userAnswer = userAnswers[index];
+                
+                const reviewDiv = document.createElement('div');
+                reviewDiv.className = `review-question ${isCorrect ? 'correct' : 'incorrect'}`;
+                
+                let reviewHTML = `
+                    <div class="review-question-text">
+                        <strong>Q${index + 1}:</strong> ${question.question}
+                    </div>
+                    <div class="review-answers">
+                `;
+                
+                question.options.forEach((option, optIndex) => {
+                    let answerClass = '';
+                    let prefix = '';
+                    
+                    if (optIndex === question.correct) {
+                        answerClass = 'review-correct';
+                        prefix = '✓ ';
+                    } else if (optIndex === userAnswer && userAnswer !== question.correct) {
+                        answerClass = 'review-wrong';
+                        prefix = '✗ ';
+                    }
+                    
+                    if (optIndex === userAnswer && userAnswer === question.correct) {
+                        answerClass = 'review-correct review-user';
+                        prefix = '✓ ';
+                    }
+                    
+                    reviewHTML += `
+                        <div class="review-answer ${answerClass}">
+                            ${prefix}${String.fromCharCode(65 + optIndex)}. ${option}
+                            ${optIndex === question.correct ? ' (Correct Answer)' : ''}
+                            ${optIndex === userAnswer && userAnswer !== question.correct ? ' (Your Answer)' : ''}
+                        </div>
+                    `;
+                });
+                
+                reviewHTML += '</div>';
+                reviewDiv.innerHTML = reviewHTML;
+                reviewContainer.appendChild(reviewDiv);
+            });
+        }
+
+        // Back to results
+        function backToResults() {
+            document.getElementById('reviewSection').style.display = 'none';
+            document.getElementById('resultsContainer').style.display = 'block';
+        }
+
+        // Restart quiz
+        function restartQuiz() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+            
+            currentQuestion = 0;
+            userAnswers = [];
+            userName = '';
+            
+            document.getElementById('resultsContainer').style.display = 'none';
+            document.getElementById('reviewSection').style.display = 'none';
+            document.getElementById('welcomeScreen').style.display = 'block';
+            document.getElementById('userName').value = '';
+            document.getElementById('progressContainer').style.display = 'none';
+            document.getElementById('timerContainer').style.display = 'none';
+        }
+
+        // Initialize on load
+        window.addEventListener('load', () => {
+            document.getElementById('userName').focus();
+        });
+    </script>
+</body>
+</html>
